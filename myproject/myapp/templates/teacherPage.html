@@ -1,0 +1,23 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<h1>Teacher Data Table</h1>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Faculty</th>
+    <th>Address</th>
+  </tr>
+  {% for teacher in teacherData %}
+  <tr>
+    <td>{{ teacher.name }}</td>
+    <td>{{ teacher.email }}</td>
+    <td>{{ teacher.faculty }}</td>
+    <td>{{ teacher.address }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock content %}

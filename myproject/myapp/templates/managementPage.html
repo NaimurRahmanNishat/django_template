@@ -1,0 +1,23 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<h1>Management Data Table</h1>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Position</th>
+    <th>Department</th>
+  </tr>
+  {% for management in managementData %}
+  <tr>
+    <td>{{ management.name }}</td>
+    <td>{{ management.email }}</td>
+    <td>{{ management.position }}</td>
+    <td>{{ management.department }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock content %}
