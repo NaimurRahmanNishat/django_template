@@ -30,6 +30,34 @@ def addStudent(request):
   return render (request, 'addStudent.html')
 
 
+# edit student
+def editStudent(request, id):
+  studentData = studentModel.objects.filter(id=id).first()
+  if not studentData:
+    return redirect('student')
+  
+  if request.method == 'POST':
+    studentData.name = request.POST.get('name')
+    studentData.email = request.POST.get('email')
+    studentData.department = request.POST.get('department')
+    studentData.address = request.POST.get('address')
+    studentData.save()
+    return redirect('student')
+  
+  studentDict = {
+    'studentData': studentData
+  }
+  return render (request, 'editStudent.html', studentDict)
+
+
+# delete student
+def deleteStudent(request, id):
+  studentData = studentModel.objects.filter(id=id).first()
+  if studentData:
+    studentData.delete()
+  return redirect('student')
+
+
 # read teacher
 def teacher(request):
   teacher = teacherModel.objects.all()
